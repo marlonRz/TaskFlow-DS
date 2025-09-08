@@ -2,12 +2,15 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from "react-router"
 import { supabase } from '../../supabaseClient'
 import UsuarioAuth from '../../hooks/UsuarioAuth'
+import { FaUser, FaLock } from "react-icons/fa"
+import { IoEyeOutline } from "react-icons/io5"
 
 const Autenticacion = () => {
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [cargando, setCargando] = useState(false)
+    const [showPassword, setShowPassword] = useState(false)
 
   useEffect(() => {
     const sesion = UsuarioAuth()
@@ -74,38 +77,71 @@ const Autenticacion = () => {
   }
 
   return (
-    <div>
-      <h1>Iniciar Sesión</h1>
-      <form>
-        {cargando && <p>Cargando..</p>}
-        <div>
-          <label>Correo:</label>
-          <input
-            name="email"
-            type="email"
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Correo Empresarial"
-          />
-        </div>
+    <div className="flex items-center justify-center min-h-screen bg-gray-100 font-sans ...">
+      <div className="bg-[linear-gradient(170deg,rgba(255,255,255,1)_0%,rgba(237,221,237,1)_79%,rgba(250,167,250,1)_100%)] p-8 rounded-xl shadow-lg w-80">
+        <h1 className="text-2xl font-bold text-center mb-2">TaskFlow DS</h1>
+        <hr className="mb-6 border-gray-400" />
 
-        <div>
-          <label>Contraseña:</label>
-          <input
-            name="password"
-            type="password"
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Mínimo 3 caracteres"
-            minLength={3}
-          />
-        </div>
+        <form className='font-light'>
+          {cargando && <p className="text-center text-sm mb-3">Cargando..</p>}
 
-        <button
-          type="button"
-          onClick={handleSubmit}
-        >
-          Iniciar Sesión
-        </button>
-      </form>
+          {/* Email */}
+          <div className="mb-4">
+            <label className="block text-sm mb-1">Email:</label>
+            <div className="relative">
+              <span className="absolute left-3 top-2.5 text-gray-500">
+                <FaUser />
+              </span>
+              <input
+                type="email"
+                placeholder="Correo Empresarial"
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full pl-10 pr-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+              />
+            </div>
+          </div>
+
+          {/* Password */}
+          <div className="mb-2">
+            <label className="block text-sm mb-1">Password:</label>
+            <div className="relative">
+              <span className="absolute left-3 top-2.5 text-gray-500">
+                <FaLock />
+              </span>
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="Mínimo 3 caracteres"
+                minLength={3}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full pl-10 pr-10 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+              />
+              <span
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-2.5 cursor-pointer text-gray-600"
+              >
+                <IoEyeOutline />
+              </span>
+            </div>
+          </div>
+          {/* Botones */}
+          <br />
+          <div className="flex justify-between font-bold">
+            <button
+              type="button"
+              className="bg-[#3667AC] hover:bg-blue-800 text-white p-3 rounded-lg"
+            >
+              REGISTRARSE
+            </button>
+            <button
+              type="button"
+              onClick={handleSubmit}
+              className="text-sm text-center text-gray-800 border-b-2"
+            >
+              INICIO SESION
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   )
 }
